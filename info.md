@@ -46,7 +46,7 @@ metadata:
 
 **Launcher** (`~/projects/launcher/`) — single-page "My Apps" hub the user bookmarks/adds to Home Screen. Each app is a card: tap to open, **Copy** button grabs the URL (the user's main ask — easy copy/paste of app addresses). Edit the `const APPS = [...]` array in `index.html`; `status: 'live'|'wip'|'soon'`.
 
-**Live at:** https://launcher-79q.pages.dev/ (CF Pages project `launcher`, account b56c54a445fb611a390dc0b86a8122a2). Redeploy: `export CLOUDFLARE_API_TOKEN=$(cat ~/.cloudflare-token) && wrangler pages deploy . --project-name launcher --branch main --commit-dirty=true`. SW is network-first for the page so list updates show immediately.
+**Live at:** https://launcher-79q.pages.dev/ (CF Pages project `launcher`, account b56c54a445fb611a390dc0b86a8122a2). Redeploy: see CLAUDE.md "Deploy" (clean copy of the public files only; deploying `.` published these notes until 2026-11-28). Mac Studio tiles sync automatically: CLAUDE.md "Mac Studio tiles". SW is network-first for the page so list updates show immediately.
 
 **Convention going forward:** whenever a new app is deployed, add it to the launcher's APPS array and redeploy. Apps listed (2026-06-05): GPS, Lunch Menu, Notes, PhotoText, Workout, Transcriber, Puente al Alma (all live); Book Builder + Meditation (not deployed). See [[reference_credentials_index]] for the Cloudflare token, [[project_transcriber]].
 
