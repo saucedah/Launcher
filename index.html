@@ -272,6 +272,15 @@
     outline-offset: 3px;
   }
   .card.pressing .icon { transform: scale(0.9); }
+  /* Active view: favorites get their own labelled band on top, so a heart tap visibly moves the tile */
+  .grid-label {
+    grid-column: 1 / -1; margin: 4px 2px -6px; font-size: 13px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim, rgba(255,255,255,.6));
+  }
+  .grid-label.fav { color: #fb7185; }
+  .card.just-added .icon { animation: justAdded 1.2s ease-out; }
+  @keyframes justAdded { 0% { box-shadow: 0 0 0 0 rgba(251,113,133,.9); } 100% { box-shadow: 0 0 0 18px rgba(251,113,133,0); } }
+  @media (prefers-reduced-motion: reduce) { .card.just-added .icon { animation: none; outline: 2px solid #fb7185; } }
 
   /* caption under the segmented control — explains the "Top" ordering */
   .hint {
@@ -461,10 +470,10 @@
       url: 'http://10.10.10.13:4460/', status: 'live',
       tint: 'linear-gradient(135deg, rgba(168,85,247,0.12), rgba(59,130,246,0.06))' },
     { name: 'HIKARI', icon: '🗾', sym: 'book', added: '2026-11-27', desc: 'Learn Japanese from zero, in English or Spanish: lessons, practice and progress. Phase 1 built, Phase 2 in progress. Mac Studio, home Wi-Fi.',
-      url: 'http://10.10.10.13:4455/', status: 'live',
+      url: 'https://hikari.saucedah.com/', status: 'live',
       tint: 'linear-gradient(135deg, rgba(236,72,153,0.12), rgba(250,204,21,0.05))' },
     { name: 'NEO', icon: '🧠', sym: 'mic', added: '2026-11-26', desc: 'Local-first, voice-first AI command center that runs on the Mac Studio. Mac Studio, home Wi-Fi.',
-      url: 'http://10.10.10.13:4440/', status: 'live',
+      url: 'https://neo.saucedah.com/', status: 'live',
       tint: 'linear-gradient(135deg, rgba(14,165,233,0.12), rgba(99,102,241,0.06))' },
     { name: 'Alma en Paz', icon: '🕊️', sym: 'sparkles', added: '2026-11-23', desc: 'Spanish-first meditation and emotional-wellness app for web and iPhone. Phase 1 prototype, waiting for your approval.',
       url: 'https://meditar.saucedah.com/', status: 'live',
@@ -473,19 +482,19 @@
       url: 'https://meals.saucedah.com/', status: 'live',
       tint: 'linear-gradient(135deg, rgba(249,115,22,0.12), rgba(244,63,94,0.06))' },
     { name: 'Dayfolio', icon: '📅', sym: 'list', added: '2026-11-14', desc: 'Private daily planner: brain dump, Top 3, timebox agenda, week view, end-of-day review and a focus timer. English and Spanish. Mac Studio, home Wi-Fi.',
-      url: 'http://10.10.10.13:4340/', status: 'live',
+      url: 'https://pedros-mac-studio.tailca46f1.ts.net:8467/', status: 'live',
       tint: 'linear-gradient(135deg, rgba(34,197,94,0.12), rgba(20,184,166,0.06))' },
     { name: 'Overload — Sonia', icon: '🏋️', sym: 'dumbbell', added: '2026-11-14', desc: "Sonia's own Overload: the auto-programmed hypertrophy planner and progressive-overload tracker, on its own copy. Mac Studio, home Wi-Fi.",
-      url: 'http://10.10.10.13:4321/', status: 'live',
+      url: 'https://sonia.saucedah.com/', status: 'live',
       tint: 'linear-gradient(135deg, rgba(239,68,68,0.10), rgba(245,158,11,0.05))' },
     { name: 'Overload — Angelica', icon: '🏋️', sym: 'dumbbell', added: '2026-11-14', desc: "Angelica's own Overload: the auto-programmed hypertrophy planner and progressive-overload tracker, on its own copy. Mac Studio, home Wi-Fi.",
-      url: 'http://10.10.10.13:4322/', status: 'live',
+      url: 'https://angelica.saucedah.com/', status: 'live',
       tint: 'linear-gradient(135deg, rgba(236,72,153,0.12), rgba(250,204,21,0.05))' },
     { name: 'Salon XXI', icon: '💇', sym: 'sparkles', added: '2026-10-18', desc: 'Salon booking in Spanish and English: clients book in about a minute, the owner runs the calendar, staff and time off. Mac Studio, home Wi-Fi.',
-      url: 'http://10.10.10.13:4300/', status: 'live',
+      url: 'https://salonxxi.saucedah.com/', status: 'live',
       tint: 'linear-gradient(135deg, rgba(99,102,241,0.12), rgba(244,114,182,0.06))' },
     { name: 'AeroScout AI', icon: '✈️', sym: 'globe', added: '2026-10-15', desc: 'Private AI airfare finder: discovers fares, keeps price history and watches routes for drops. Mac Studio, home Wi-Fi.',
-      url: 'http://10.10.10.13:8100/', status: 'live',
+      url: 'https://pedros-mac-studio.tailca46f1.ts.net/', status: 'live',
       tint: 'linear-gradient(135deg, rgba(14,165,233,0.12), rgba(99,102,241,0.06))' },
     // ── end Mac Studio apps ──
     { name: 'Family Calendar', icon: '🗓️', sym: 'calendar', added: '2026-09-08', desc: "The family hub: snap a flyer, paste a coach text or say it out loud and it becomes calendar events + tasks with who drives, drops off and picks up. Claude can manage it too (custom connector at family.saucedah.com/mcp). Sign in with your family account.",
@@ -537,7 +546,7 @@
       url: 'https://pedros-mac-studio.tailca46f1.ts.net:8445', status: 'live',
       tint: 'linear-gradient(135deg, rgba(0,122,255,0.16), rgba(175,82,222,0.08))' },
     { name: 'Dashy', icon: '🛰️', sym: 'dashboard', added: '2026-07-09', desc: 'Fleet control — every app & service on one screen: live status, latency, sparklines, probes every 30s. On your network (now on the Mac Studio).',
-      url: 'http://10.10.10.13:8098', status: 'live',
+      url: 'https://pedros-mac-studio.tailca46f1.ts.net:8466/', status: 'live',
       tint: 'linear-gradient(135deg, rgba(34,211,238,0.16), rgba(139,92,246,0.08))' },
     { name: 'SignalScout', icon: '📶', sym: 'wifi', added: '2026-07-12', desc: 'WiFi analyzer — live signal meter, channel interference advice, and a coverage heatmap you build by walking the house. On your network.',
       url: 'http://10.10.10.13:8099', status: 'live',
@@ -570,7 +579,7 @@
       url: 'https://qnap-nas.tailca46f1.ts.net/', status: 'live',
       tint: 'linear-gradient(135deg, rgba(10,132,255,0.14), rgba(34,211,238,0.06))', retired: true },
     { name: 'Jellyseerr', icon: '🎬', sym: 'film', added: '2026-06-27', desc: 'Search any movie or show, request it, and it auto-downloads to Plex. Tied to Radarr/Sonarr. On your network.',
-      url: 'http://10.10.10.100:5055', status: 'live',
+      url: 'https://pedros-mac-studio.tailca46f1.ts.net:8463/', status: 'live',
       tint: 'linear-gradient(135deg, rgba(244,114,182,0.14), rgba(168,85,247,0.06))' },
     { name: 'Sentinel', icon: '🛰️', sym: 'activity', added: '2026-06-22', desc: 'Homelab health monitor — every app & device, green/red at a glance. On your network.',
       url: 'http://10.10.10.13:8091', status: 'live',
@@ -813,6 +822,10 @@
         return String(b.added || '').localeCompare(String(a.added || ''));
       });
     }
+    // In Active, favorites always lead, whatever the sort (stable: keeps the sort inside each part).
+    if (view === 'active') {
+      return list.filter(a => isPinned(a.name)).concat(list.filter(a => !isPinned(a.name)));
+    }
     return list;
   }
 
@@ -839,10 +852,23 @@
       : 'No apps to show.');
     empty.hidden = list.length > 0;
 
+    const showBands = view === 'active' && list.some(a => isPinned(a.name));
+    let band = null;
     for (const app of list) {
+      if (showBands) {
+        const b = isPinned(app.name) ? 'fav' : 'all';
+        if (b !== band) {
+          band = b;
+          const label = document.createElement('div');
+          label.className = 'grid-label ' + b;
+          label.textContent = b === 'fav' ? '♥ Favorites' : 'All apps';
+          grid.appendChild(label);
+        }
+      }
       const hasUrl = !!(app.url && app.status === 'live');
       const node = document.createElement('div');
       node.className = 'card' + (hasUrl ? '' : ' disabled') + (isRetired(app) ? ' retired' : '');
+      node.dataset.name = app.name;
       if (app.tint) node.style.setProperty('--name-color', nameColor(app.tint));
       node.title = app.desc || app.name;
       node.setAttribute('aria-label', app.name + (app.desc ? ' — ' + app.desc : ''));
@@ -927,9 +953,19 @@
 
   function setPin(name) {
     const pinned = togglePin(name);
-    toast(pinned ? 'Added to Favorites' : 'Removed from Favorites');
+    toast(pinned ? 'Added to Favorites ♥' : 'Removed from Favorites');
     refreshFavCount();
     render();
+    // Show where it went: the tile now sits in the Favorites band at the top.
+    if (pinned) {
+      const card = [...document.querySelectorAll('#grid .card')].find(c => c.dataset.name === name);
+      if (card) {
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        card.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+        card.classList.add('just-added');
+        setTimeout(() => card.classList.remove('just-added'), 1300);
+      }
+    }
   }
 
   // Long-press a tile (or right-click on desktop) also toggles its heart.
